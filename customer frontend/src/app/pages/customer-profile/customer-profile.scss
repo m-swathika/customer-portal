@@ -1,0 +1,145 @@
+.customer-profile-container {
+  max-width: 600px;
+  margin: 2rem auto;
+  background: #fff;
+  border-radius: 1.5rem;
+  box-shadow: 0 4px 24px 0 rgba(160, 132, 202, 0.10);
+  padding: 2rem 2.5rem;
+}
+
+.customer-profile-container h2 {
+  color: #a084ca;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.customer-profile-container h3 {
+  color: #a084ca;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.profile-card {
+  margin-top: 1.5rem;
+  background: #f8fafc;
+  border-radius: 1rem;
+  box-shadow: 0 2px 8px 0 rgba(160, 132, 202, 0.08);
+  padding: 2rem;
+}
+
+.profile-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.profile-item {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  background: #fff;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px 0 rgba(160, 132, 202, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.profile-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px 0 rgba(160, 132, 202, 0.15);
+}
+
+.profile-label {
+  font-weight: 600;
+  color: #a084ca;
+  min-width: 140px;
+  margin-right: 1rem;
+  font-size: 0.95rem;
+}
+
+.profile-value {
+  color: #333;
+  font-weight: 500;
+  flex: 1;
+  word-break: break-word;
+}
+
+.profile-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.profile-table tr {
+  border-bottom: 1px solid #e0c3fc;
+}
+
+.profile-table tr:last-child {
+  border-bottom: none;
+}
+
+.profile-table .profile-label {
+  font-weight: 600;
+  color: #a084ca;
+  padding: 0.75rem 1rem 0.75rem 0;
+  text-align: left;
+  min-width: 120px;
+  vertical-align: top;
+}
+
+.profile-table .profile-value {
+  color: #333;
+  padding: 0.75rem 0 0.75rem 1rem;
+  word-break: break-word;
+}
+
+.profile-loading {
+  color: #a084ca;
+  font-style: italic;
+  margin-top: 1rem;
+  text-align: center;
+  padding: 2rem;
+  background: #f8fafc;
+  border-radius: 1rem;
+}
+
+.profile-error {
+  color: #e74c3c;
+  background: #fdf2f2;
+  border: 1px solid #fecaca;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.95rem;
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .customer-profile-container {
+    margin: 1rem;
+    padding: 1.5rem;
+  }
+  
+  .profile-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .profile-label {
+    min-width: auto;
+    margin-right: 0;
+  }
+} 

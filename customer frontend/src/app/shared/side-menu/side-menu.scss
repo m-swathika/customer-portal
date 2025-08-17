@@ -1,0 +1,193 @@
+.side-menu {
+  width: 240px;
+  background: linear-gradient(135deg, #f8fafc 0%, #e3f6fd 100%);
+  border-radius: 1.5rem;
+  box-shadow: 0 4px 16px 0 rgba(160, 132, 202, 0.08);
+  padding: 2rem 1rem;
+  font-family: inherit;
+  min-height: 80vh;
+  margin-right: 2rem;
+  animation: fadeInMenu 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+.login-logo-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 220px;
+  z-index: 2;
+}
+
+.login-logo-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: 50%;
+  width: 96px;
+  height: 96px;
+  box-shadow: 0 4px 16px 0 rgba(160, 132, 202, 0.12);
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.login-logo-circle img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.side-menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.side-menu li {
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+/* Mild pastel tiles for each menu item */
+.side-menu li a, .side-menu li span {
+  background: #f6f6fa; /* very light lavender/gray */
+  color: #8c8fae;
+}
+.side-menu li:nth-child(2) > span {
+  background: #f7f3fa; /* soft lilac */
+  color: #a3a1c7;
+}
+.side-menu li:nth-child(3) a {
+  background: #f3fbfd; /* pale blue */
+  color: #8bb8c9;
+}
+.side-menu li:nth-child(4) a {
+  background: #f6fdf3; /* pale green */
+  color: #a3c7a1;
+}
+.side-menu li:nth-child(5) a {
+  background: #fdfbf3; /* pale yellow */
+  color: #c7bfa1;
+}
+.side-menu li:nth-child(6) > span {
+  background: #f5f3fa; /* soft purple */
+  color: #b1a3c7;
+}
+
+.side-menu a, .side-menu span {
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 1rem;
+  display: block;
+  box-shadow: 0 2px 8px 0 rgba(160, 132, 202, 0.08), 0 1.5px 0 #e0c3fc inset;
+  transition: background 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+  perspective: 400px;
+  will-change: transform, box-shadow;
+}
+
+.side-menu a:hover, .side-menu span:hover {
+  background: #e3e3f7;
+  color: #5a5a7a;
+  box-shadow: 0 8px 24px 0 rgba(160, 132, 202, 0.18), 0 2px 0 #b1a3c7 inset;
+  transform: translateY(-6px) scale(1.04) rotateX(8deg);
+  filter: brightness(0.98);
+}
+
+.side-menu a:active, .side-menu span:active {
+  background: #d1d1e7;
+  color: #3a3a5a;
+  box-shadow: 0 2px 8px 0 rgba(108, 52, 131, 0.12), 0 2px 0 #b1a3c7 inset;
+  transform: translateY(1px) scale(0.98) rotateX(0deg);
+}
+
+.dropdown ul {
+  background: #f8fafc;
+  border-radius: 1rem;
+  margin-top: 0.5rem;
+  margin-left: 1rem;
+  box-shadow: 0 2px 8px 0 rgba(160, 132, 202, 0.06);
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  animation: dropdownFade 0.5s;
+}
+
+.side-menu-welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  padding: 2rem 1rem;
+}
+.side-menu-welcome h2 {
+  color: #a084ca;
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+.side-menu-welcome p {
+  color: #7a7a9a;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.side-menu-logo-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f3f3fa;
+  border-radius: 1.2rem;
+  margin-bottom: 2rem;
+  padding: 1.2rem 0;
+  box-shadow: 0 2px 8px 0 rgba(160, 132, 202, 0.10);
+}
+
+.side-menu-logo-tile img {
+  height: 56px;
+  width: auto;
+  display: block;
+}
+
+.side-menu-illustration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.side-menu-illustration img {
+  max-width: 90%;
+  width: 120px;
+  height: auto;
+  border-radius: 1rem;
+  box-shadow: 0 2px 8px 0 rgba(160, 132, 202, 0.10);
+}
+
+@keyframes fadeInMenu {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes dropdownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

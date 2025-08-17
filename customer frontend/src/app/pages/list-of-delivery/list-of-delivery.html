@@ -1,0 +1,66 @@
+<div class="delivery-data-container">
+  <div class="delivery-header">
+    <h2>List of Delivery</h2>
+    <p class="delivery-subtitle">View your delivery information and shipment data</p>
+  </div>
+
+  <div *ngIf="loading" class="delivery-loading">
+    <div class="loading-spinner"></div>
+    <p>Loading delivery data...</p>
+  </div>
+
+  <div *ngIf="error" class="delivery-error">
+    <p>{{ error }}</p>
+    <button (click)="fetchDeliveryData()" class="retry-button">Retry</button>
+  </div>
+
+  <div *ngIf="!loading && !error && deliveryList && deliveryList.length > 0" class="delivery-content">
+    <!-- Summary Cards -->
+    <app-summary-cards [cards]="summaryCards"></app-summary-cards>
+
+    <!-- Filter Panel -->
+    <app-filter-panel 
+      [filters]="filterConfig" 
+      (filterChange)="onFilterChange($event)"
+    ></app-filter-panel>
+
+    <!-- Delivery Details Section -->
+    <div class="delivery-details-section">
+      <div class="delivery-table-wrapper">
+        <table class="delivery-table">
+          <thead>
+            <tr>
+              <th>Delivery Number</th>
+              <th>Delivery Date</th>
+              <th>Customer Number</th>
+              <th>Ship Point</th>
+              <th>Item Number</th>
+              <th>Material Number</th>
+              <th>Delivery Quantity</th>
+              <th>Base UOM</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let delivery of filteredDeliveryList" class="delivery-row">
+              <td class="delivery-number">{{ delivery.DELIV_NO }}</td>
+              <td>{{ delivery.DELIV_DATE | date:'mediumDate' }}</td>
+              <td>{{ delivery.CUST_NO }}</td>
+              <td>{{ delivery.SHIP_POINT }}</td>
+              <td>{{ delivery.ITEM_NO }}</td>
+              <td>{{ delivery.MATERIAL_NO }}</td>
+              <td class="delivery-qty">{{ delivery.DELIV_QTY }}</td>
+              <td class="base-uom">{{ delivery.BASE_UOM }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && !error && (!deliveryList || deliveryList.length === 0)" class="delivery-empty">
+    <div class="empty-icon">📦</div>
+    <h3>No Delivery Data Found</h3>
+    <p>There are no delivery records available for your account.</p>
+    <button (click)="fetchDeliveryData()" class="refresh-button">Refresh</button>
+  </div>
+</div> 

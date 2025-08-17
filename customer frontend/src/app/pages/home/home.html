@@ -1,0 +1,61 @@
+<div class="home-layout">
+  <div class="home-content">
+    <div class="home-header">
+      <h1>Welcome to Customer Portal</h1>
+      <p class="welcome-message">Manage your account, view financial data, and access all your customer services in one place.</p>
+    </div>
+
+    <!-- Summary Cards -->
+    <app-summary-cards [cards]="summaryCards"></app-summary-cards>
+
+    <!-- Quick Access Tiles -->
+    <div class="quick-access-section">
+      <h2>Quick Access</h2>
+      <div class="tiles-grid">
+        <div 
+          *ngFor="let tile of tiles" 
+          class="tile"
+          (click)="onTileClick(tile)"
+        >
+          <div class="tile-icon">{{ tile.icon }}</div>
+          <div class="tile-content">
+            <h3>{{ tile.title }}</h3>
+            <p>{{ tile.description }}</p>
+          </div>
+          <div class="tile-arrow">→</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Activity Section -->
+    <div class="recent-activity-section">
+      <h2>Recent Activity</h2>
+      <div class="activity-list">
+        <div class="activity-item">
+          <div class="activity-icon">📊</div>
+          <div class="activity-content">
+            <h4>Dashboard Updated</h4>
+            <p>Your dashboard has been refreshed with the latest data</p>
+            <span class="activity-time">Just now</span>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-icon">🔐</div>
+          <div class="activity-content">
+            <h4>Login Successful</h4>
+            <p>You have successfully logged into the portal</p>
+            <span class="activity-time">2 minutes ago</span>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-icon">📋</div>
+          <div class="activity-content">
+            <h4>Profile Accessed</h4>
+            <p>Your customer profile information is up to date</p>
+            <span class="activity-time">1 hour ago</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

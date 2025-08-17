@@ -1,0 +1,124 @@
+<div class="invoice-data-container">
+  <div class="invoice-header">
+    <h2>Invoice Details</h2>
+    <p class="invoice-subtitle">View your invoice information and financial data</p>
+  </div>
+
+  <div *ngIf="loading" class="invoice-loading">
+    <div class="loading-spinner"></div>
+    <p>Loading invoice data...</p>
+  </div>
+
+  <div *ngIf="error" class="invoice-error">
+    <p>{{ error }}</p>
+    <button (click)="fetchInvoiceData()" class="retry-button">Retry</button>
+  </div>
+
+  <div *ngIf="!loading && !error && invoiceList && invoiceList.length > 0" class="invoice-content">
+    <!-- Summary Cards -->
+    <app-summary-cards [cards]="summaryCards"></app-summary-cards>
+
+    <!-- Invoice Details Section -->
+    <div class="invoice-details-section">
+      <div class="invoice-table-wrapper">
+        <table class="invoice-table">
+          <thead>
+            <tr>
+              <th>Invoice Number</th>
+              <th>Invoice Date</th>
+              <th>Net Value</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let invoice of invoiceList" class="invoice-row">
+              <td class="invoice-number">{{ invoice['Invoice Number'] }}</td>
+              <td>{{ invoice['Invoice Date'] }}</td>
+              <td class="net-value">{{ invoice['Net Value'] }}</td>
+              <td class="invoice-actions">
+                <button 
+                  (click)="previewPdf(invoice['Invoice Number'])" 
+                  class="action-btn preview-btn"
+                  [disabled]="pdfLoading && selectedInvoice === invoice['Invoice Number']"
+                  title="Preview PDF">
+                  <span class="btn-icon">👁️</span>
+                  <span class="btn-text">Preview</span>
+                </button>
+                <button 
+                  (click)="downloadPdf(invoice['Invoice Number'])" 
+                  class="action-btn download-btn"
+                  [disabled]="pdfLoading && selectedInvoice === invoice['Invoice Number']"
+                  title="Download PDF">
+                  <span class="btn-icon">📥</span>
+                  <span class="btn-text">Download</span>
+                </button>
+                <div *ngIf="pdfLoading && selectedInvoice === invoice['Invoice Number']" class="action-loading">
+                  <div class="mini-spinner"></div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && !error && (!invoiceList || invoiceList.length === 0)" class="invoice-empty">
+    <div class="empty-icon">📄</div>
+    <h3>No Invoice Data Found</h3>
+    <p>There are no invoice records available for your account.</p>
+    <button (click)="fetchInvoiceData()" class="refresh-button">Refresh</button>
+  </div>
+</div>
+
+<!-- PDF Preview Modal -->
+<div *ngIf="showPdfPreview" class="pdf-modal-overlay" (click)="closePdfPreview()">
+  <div class="pdf-modal" (click)="$event.stopPropagation()">
+    <div class="pdf-modal-header">
+      <h3>Invoice PDF Preview - {{ selectedInvoice }}</h3>
+      <button (click)="closePdfPreview()" class="close-btn" title="Close Preview">
+        <span>✕</span>
+      </button>
+    </div>
+    <div class="pdf-modal-content">
+      <div *ngIf="pdfLoading" class="pdf-loading">
+        <div class="loading-spinner"></div>
+        <p>Loading PDF...</p>
+      </div>
+      <div *ngIf="!pdfLoading && pdfData && !error" class="pdf-viewer">
+        <iframe 
+          [src]="'data:application/pdf;base64,' + pdfData | safe" 
+          width="100%" 
+          height="600px"
+          frameborder="0"
+          type="application/pdf">
+        </iframe>
+        <div class="pdf-fallback">
+          <p>If the PDF doesn't display, <a [href]="'data:application/pdf;base64,' + pdfData" download="invoice-{{selectedInvoice}}.pdf">click here to download</a></p>
+        </div>
+      </div>
+      <div *ngIf="!pdfLoading && (!pdfData || error)" class="pdf-error">
+        <div class="error-icon">❌</div>
+        <p>{{ error || 'Failed to load PDF preview.' }}</p>
+        <button (click)="fetchInvoicePdf(selectedInvoice!)" class="retry-pdf-btn">Retry</button>
+      </div>
+    </div>
+    <div class="pdf-modal-footer">
+      <button 
+        (click)="testPdfData()" 
+        class="debug-btn-modal"
+        [disabled]="!pdfData">
+        🔍 Debug PDF
+      </button>
+      <button 
+        (click)="downloadPdf(selectedInvoice!)" 
+        class="download-btn-modal"
+        [disabled]="pdfLoading">
+        📥 Download PDF
+      </button>
+      <button (click)="closePdfPreview()" class="close-btn-modal">
+        Close
+      </button>
+    </div>
+  </div>
+</div> 

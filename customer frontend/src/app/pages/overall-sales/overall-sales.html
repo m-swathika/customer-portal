@@ -1,0 +1,73 @@
+<div class="overall-sales-data-container">
+  <h2>Overall Sales</h2>
+
+  <div *ngIf="loading" class="overall-sales-loading">Loading overall sales data...</div>
+  <div *ngIf="error" class="overall-sales-error">{{ error }}</div>
+
+  <div *ngIf="!loading && !error && salesList && salesList.length > 0" class="overall-sales-content">
+    <!-- Debug Section -->
+    <div class="debug-section">
+      <h4>Debug Information</h4>
+      <p><strong>Customer ID:</strong> {{ getCustomerId() }}</p>
+      <p><strong>Total Sales Records:</strong> {{ salesList.length }}</p>
+      <p><strong>Filtered Records:</strong> {{ filteredSalesList.length }}</p>
+    </div>
+
+    <!-- Summary Cards -->
+    <app-summary-cards [cards]="summaryCards"></app-summary-cards>
+
+    <!-- Filter Panel -->
+    <app-filter-panel [filters]="filterConfigs" (filterChange)="onFilterChange($event)"></app-filter-panel>
+
+    <!-- Sales Data Table -->
+    <div class="sales-table-section">
+      <h3>Sales Data</h3>
+      <div class="table-wrapper">
+        <table class="sales-table">
+          <thead>
+            <tr>
+              <th>Sale Order No</th>
+              <th>Order Date</th>
+              <th>Customer No</th>
+              <th>Order Type</th>
+              <th>Sales Org</th>
+              <th>Item No</th>
+              <th>Material No</th>
+              <th>Material Description</th>
+              <th>Order Quantity</th>
+              <th>UOM</th>
+              <th>Delivery Date</th>
+              <th>Division</th>
+              <th>Doc Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let sale of filteredSalesList">
+              <td>{{ sale.SALE_ORD_NO }}</td>
+              <td>{{ sale.ORDER_DATE }}</td>
+              <td>{{ sale.CUSTOMER_NO }}</td>
+              <td>
+                <span class="order-type-badge" [ngClass]="'type-' + sale.ORDER_TYPE.toLowerCase()">
+                  {{ sale.ORDER_TYPE }}
+                </span>
+              </td>
+              <td>{{ sale.SALES_ORG }}</td>
+              <td>{{ sale.ITEM_NO }}</td>
+              <td>{{ sale.MATERIAL_NO }}</td>
+              <td>{{ sale.MATERIAL_DESC }}</td>
+              <td>{{ sale.ORDER_QTY }}</td>
+              <td>{{ sale.UOM }}</td>
+              <td>{{ sale.DELIVERY_DATE }}</td>
+              <td>{{ sale.DIVISION }}</td>
+              <td>{{ sale.DOC_STATUS || 'N/A' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && !error && (!salesList || salesList.length === 0)" class="overall-sales-empty">
+    No overall sales data found.
+  </div>
+</div> 

@@ -1,0 +1,79 @@
+<div class="inquiry-data-container">
+  <div class="inquiry-header">
+    <h2>Inquiry Data</h2>
+    <p class="inquiry-subtitle">View your sales inquiries, quotations, and orders</p>
+  </div>
+
+  <div *ngIf="loading" class="inquiry-loading">
+    <div class="loading-spinner"></div>
+    <p>Loading inquiry data...</p>
+  </div>
+
+  <div *ngIf="error" class="inquiry-error">
+    <p>{{ error }}</p>
+    <button (click)="fetchInquiryData()" class="retry-button">Retry</button>
+  </div>
+
+  <div *ngIf="!loading && !error && inquiryList && inquiryList.length > 0" class="inquiry-content">
+    <div class="inquiry-stats">
+      <div class="stat-card">
+        <span class="stat-number">{{ inquiryList.length }}</span>
+        <span class="stat-label">Total Records</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">{{ getOrderCount() }}</span>
+        <span class="stat-label">Orders</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">{{ getInquiryCount() }}</span>
+        <span class="stat-label">Inquiries</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">{{ getQuotationCount() }}</span>
+        <span class="stat-label">Quotations</span>
+      </div>
+    </div>
+
+    <div class="inquiry-table-wrapper">
+      <table class="inquiry-table">
+        <thead>
+          <tr>
+            <th>Sales Document</th>
+            <th>Document Type</th>
+            <th>Creation Date</th>
+            <th>Material Description</th>
+            <th>Order Quantity</th>
+            <th>Unit</th>
+            <th>Net Value</th>
+            <th>Currency</th>
+            <th>Purchase Order</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let inquiry of inquiryList" class="inquiry-row">
+            <td class="document-number">{{ inquiry['Sales Document'] }}</td>
+            <td>
+              <span class="document-type-badge" [class]="getDocumentTypeClass(inquiry['Document Type'])">
+                {{ inquiry['Document Type'] }}
+              </span>
+            </td>
+            <td>{{ inquiry['Creation Date'] }}</td>
+            <td class="material-description">{{ inquiry['Material Description'] }}</td>
+            <td class="quantity">{{ inquiry['Order Quantity'] }}</td>
+            <td class="unit">{{ inquiry['Unit'] }}</td>
+            <td class="net-value">{{ inquiry['Net Value'] }}</td>
+            <td class="currency">{{ inquiry['Currency'] }}</td>
+            <td class="purchase-order">{{ inquiry['Purchase Order'] }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && !error && (!inquiryList || inquiryList.length === 0)" class="inquiry-empty">
+    <div class="empty-icon">📋</div>
+    <h3>No Inquiry Data Found</h3>
+    <p>There are no inquiry records available for your account.</p>
+    <button (click)="fetchInquiryData()" class="refresh-button">Refresh</button>
+  </div>
+</div> 

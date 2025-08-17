@@ -1,0 +1,146 @@
+<div class="payment-aging-container">
+  <!-- Header Section -->
+  <div class="page-header">
+    <div class="header-content">
+      <h1>Payment Aging</h1>
+      <p>Track your payment status and aging analysis</p>
+    </div>
+    <div class="header-actions">
+      <button class="refresh-btn" (click)="loadPaymentData()" [disabled]="loading">
+        <span class="icon">🔄</span>
+        {{ loading ? 'Loading...' : 'Refresh' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="summary-cards">
+    <div class="summary-card">
+      <div class="card-icon">📊</div>
+      <div class="card-content">
+        <h3>Total Invoices</h3>
+        <p class="card-value">{{ totalCount }}</p>
+      </div>
+    </div>
+    
+    <div class="summary-card">
+      <div class="card-icon">💰</div>
+      <div class="card-content">
+        <h3>Total Amount</h3>
+        <p class="card-value">€{{ formatAmount(totalAmount.toString()) }}</p>
+      </div>
+    </div>
+    
+    <div class="summary-card">
+      <div class="card-icon">📅</div>
+      <div class="card-content">
+        <h3>Average Amount</h3>
+        <p class="card-value">€{{ totalCount > 0 ? formatAmount((totalAmount / totalCount).toString()) : '0.00' }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filters Section -->
+  <div class="filters-section">
+    <div class="search-box">
+      <input 
+        type="text" 
+        placeholder="Search by invoice number, date, or amount..."
+        [(ngModel)]="searchTerm"
+        class="search-input"
+      >
+      <span class="search-icon">🔍</span>
+    </div>
+    
+    <div class="filter-buttons">
+      <button 
+        class="filter-btn" 
+        [class.active]="selectedFilter === 'all'"
+        (click)="selectedFilter = 'all'"
+      >
+        All ({{ paymentData.length }})
+      </button>
+      <button 
+        class="filter-btn" 
+        [class.active]="selectedFilter === 'unpaid'"
+        (click)="selectedFilter = 'unpaid'"
+      >
+        Unpaid ({{ unpaidCount }})
+      </button>
+      <button 
+        class="filter-btn" 
+        [class.active]="selectedFilter === 'paid'"
+        (click)="selectedFilter = 'paid'"
+      >
+        Paid ({{ paidCount }})
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-container">
+    <div class="loading-spinner"></div>
+    <p>Loading payment data...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !loading" class="error-container">
+    <div class="error-icon">⚠️</div>
+    <h3>Error Loading Data</h3>
+    <p>{{ error }}</p>
+    <button class="retry-btn" (click)="loadPaymentData()">Try Again</button>
+  </div>
+
+  <!-- Data Table -->
+  <div *ngIf="!loading && !error" class="data-container">
+    <div class="table-container">
+      <table class="payment-table">
+        <thead>
+          <tr>
+            <th>Invoice #</th>
+            <th>Posting Date</th>
+            <th>Due Date</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Aging</th>
+            <th>Company</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of getFilteredData()" class="table-row">
+            <td class="invoice-number">{{ item.BELNR }}</td>
+            <td>{{ formatDate(item.BUDAT) }}</td>
+            <td>{{ formatDate(item.ZFBDT) }}</td>
+            <td class="amount">€{{ formatAmount(item.WRBTR) }}</td>
+            <td>
+              <span class="status-badge" [class]="getStatusBadge(item).class">
+                {{ getStatusBadge(item).text }}
+              </span>
+            </td>
+            <td>
+              <span class="aging-badge" [class]="getAgingClass(getAgingDays(item.ZFBDT))">
+                {{ getAgingDays(item.ZFBDT) }} days
+              </span>
+            </td>
+            <td>{{ item.BUKRS }}</td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <!-- Empty State -->
+      <div *ngIf="getFilteredData().length === 0" class="empty-state">
+        <div class="empty-icon">📋</div>
+        <h3>No Payment Data Found</h3>
+        <p>No payment records match your current filters.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Debug Info (remove in production) -->
+  <div class="debug-info" *ngIf="paymentData.length > 0">
+    <details>
+      <summary>Debug Information</summary>
+      <pre>{{ paymentData | json }}</pre>
+    </details>
+  </div>
+</div> 

@@ -1,0 +1,58 @@
+<div class="customer-profile-container">
+  <h2>Customer Profile</h2>
+
+  <div *ngIf="loading" class="profile-loading">Loading profile...</div>
+  <div *ngIf="error" class="profile-error">{{ error }}</div>
+
+  <!-- Display customer profile data -->
+  <div *ngIf="profileData && !loading && !error" class="profile-card">
+    <h3>Profile Information</h3>
+    <div class="profile-grid">
+      <div class="profile-item">
+        <span class="profile-label">Customer ID:</span>
+        <span class="profile-value">{{ profileData.CUST_ID }}</span>
+      </div>
+      <div class="profile-item">
+        <span class="profile-label">Customer Name:</span>
+        <span class="profile-value">{{ profileData.CUST_NAME }}</span>
+      </div>
+      <div class="profile-item">
+        <span class="profile-label">Country:</span>
+        <span class="profile-value">{{ profileData.CUST_COUNTRY }}</span>
+      </div>
+      <div class="profile-item">
+        <span class="profile-label">City:</span>
+        <span class="profile-value">{{ profileData.CUST_CITY }}</span>
+      </div>
+      <div class="profile-item">
+        <span class="profile-label">Postal Code:</span>
+        <span class="profile-value">{{ profileData.CUST_POSTAL_CODE }}</span>
+      </div>
+      <div class="profile-item">
+        <span class="profile-label">Search Term:</span>
+        <span class="profile-value">{{ profileData.CUST_SEARCH_TERM }}</span>
+      </div>
+      <div class="profile-item">
+        <span class="profile-label">Address:</span>
+        <span class="profile-value">{{ profileData.CUST_HOUSE }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fallback display for other response structures -->
+  <div *ngIf="profile && !profileData && !loading && !error" class="profile-card">
+    <h3>Profile Response</h3>
+    <table class="profile-table">
+      <tr *ngFor="let key of (profile | keyvalue)">
+        <td class="profile-label">{{ key.key }}</td>
+        <td class="profile-value">{{ key.value }}</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Show message if no data found -->
+  <div *ngIf="!loading && !error && !profileData && !profile" class="profile-card">
+    <h3>No profile data found</h3>
+    <p>Please check the console for the raw response structure.</p>
+  </div>
+</div> 

@@ -1,0 +1,75 @@
+<div class="sale-order-data-container">
+  <div class="sales-header">
+    <h2>Sales Order Data</h2>
+    <p class="sales-subtitle">View your sales orders and order details</p>
+  </div>
+
+  <div *ngIf="loading" class="sales-loading">
+    <div class="loading-spinner"></div>
+    <p>Loading sales order data...</p>
+  </div>
+
+  <div *ngIf="error" class="sales-error">
+    <p>{{ error }}</p>
+    <button (click)="fetchSalesOrderData()" class="retry-button">Retry</button>
+  </div>
+
+  <div *ngIf="!loading && !error && salesOrderList && salesOrderList.length > 0" class="sales-content">
+    <div class="sales-stats">
+      <div class="stat-card">
+        <span class="stat-number">{{ getTotalOrders() }}</span>
+        <span class="stat-label">Total Order Items</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">{{ getUniqueOrderNumbers() }}</span>
+        <span class="stat-label">Unique Orders</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">{{ getTotalQuantity() }}</span>
+        <span class="stat-label">Total Quantity</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">{{ getOrderTypeCount() }}</span>
+        <span class="stat-label">Order Types</span>
+      </div>
+    </div>
+
+    <div class="sales-table-wrapper">
+      <table class="sales-table">
+        <thead>
+          <tr>
+            <th>Sales Order Number</th>
+            <th>Order Date</th>
+            <th>Order Type</th>
+            <th>Item Number</th>
+            <th>Material Number</th>
+            <th>Order Quantity</th>
+            <th>Delivery Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let order of salesOrderList" class="sales-row">
+            <td class="order-number">{{ order['Sales Order Number'] }}</td>
+            <td>{{ order['Order Date'] }}</td>
+            <td>
+              <span class="order-type-badge" [class]="getOrderTypeClass(order['Order Type'])">
+                {{ order['Order Type'] }}
+              </span>
+            </td>
+            <td class="item-number">{{ order['Item Number'] }}</td>
+            <td class="material-number">{{ order['Material Number'] }}</td>
+            <td class="quantity">{{ order['Order Quantity'] }}</td>
+            <td>{{ order['Delivery Date'] }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && !error && (!salesOrderList || salesOrderList.length === 0)" class="sales-empty">
+    <div class="empty-icon">📋</div>
+    <h3>No Sales Order Data Found</h3>
+    <p>There are no sales order records available for your account.</p>
+    <button (click)="fetchSalesOrderData()" class="refresh-button">Refresh</button>
+  </div>
+</div> 

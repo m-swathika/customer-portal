@@ -1,0 +1,87 @@
+<div class="memo-data-container">
+  <h2>Credit/Debit Memo</h2>
+
+  <div *ngIf="loading" class="memo-loading">Loading credit/debit memo data...</div>
+  <div *ngIf="error" class="memo-error">{{ error }}</div>
+
+  <!-- Debug Section -->
+  <div class="debug-section" *ngIf="!loading && !error">
+    <h3>Debug Information</h3>
+    <p><strong>Customer ID:</strong> {{ getCustomerId() || 'Not found' }}</p>
+    <p><strong>Total Memos:</strong> {{ memoList.length }}</p>
+    <p><strong>Filtered Memos:</strong> {{ filteredMemoList.length }}</p>
+    <details>
+      <summary>Raw Memo Data (Click to expand)</summary>
+      <pre>{{ memoList | json }}</pre>
+    </details>
+  </div>
+
+  <div *ngIf="!loading && !error && memoList && memoList.length > 0">
+    <!-- Summary Cards -->
+    <app-summary-cards [cards]="summaryCards"></app-summary-cards>
+
+    <!-- Filter Panel -->
+    <app-filter-panel 
+      [filters]="filterConfigs"
+      (filterChange)="onFilterChange($event)"
+    ></app-filter-panel>
+
+    <!-- Memo Details Section -->
+    <div class="memo-details-section">
+      <h3>Memo Details</h3>
+      
+      <div class="memo-table-wrapper">
+        <table class="memo-table">
+          <thead>
+            <tr>
+              <th>DOCUMENT NUMBER</th>
+              <th>TYPE</th>
+              <th>DATE</th>
+              <th>AMOUNT</th>
+              <th>MATERIAL</th>
+              <th>QUANTITY</th>
+              <th>PAYER</th>
+              <th>SOLD TO</th>
+              <th>BILL TYPE</th>
+              <th>ITEM NO</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let memo of filteredMemoList">
+              <td>{{ memo.DOCUMENT_NUMBER || 'N/A' }}</td>
+              <td>
+                <span 
+                  class="memo-type-badge"
+                  [ngClass]="{
+                    'credit': memo.TYPE?.toUpperCase().includes('CREDIT'),
+                    'debit': memo.TYPE?.toUpperCase().includes('DEBIT'),
+                    'invoice': memo.TYPE?.toUpperCase().includes('INVOICE'),
+                    'other': !memo.TYPE?.toUpperCase().includes('CREDIT') && !memo.TYPE?.toUpperCase().includes('DEBIT') && !memo.TYPE?.toUpperCase().includes('INVOICE')
+                  }"
+                >
+                  {{ memo.TYPE || 'N/A' }}
+                </span>
+              </td>
+              <td>{{ memo.DATE || 'N/A' }}</td>
+              <td class="amount-cell">{{ memo.AMOUNT || 'N/A' }}</td>
+              <td>{{ memo.MATERIAL || 'N/A' }}</td>
+              <td>{{ memo.QUANTITY || '0' }}</td>
+              <td>{{ memo.PAYER || 'N/A' }}</td>
+              <td>{{ memo.SOLD_TO || 'N/A' }}</td>
+              <td>{{ memo.DESCRIPTION || 'N/A' }}</td>
+              <td>{{ memo.ITEM_NO || 'N/A' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div *ngIf="filteredMemoList.length === 0" class="memo-empty">
+        No memo data found matching the current filters.
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && !error && (!memoList || memoList.length === 0)" class="memo-empty">
+    No credit/debit memo data found.
+  </div>
+</div> 

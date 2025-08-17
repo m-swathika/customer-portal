@@ -1,0 +1,37 @@
+
+
+<nav class="side-menu">
+  <div class="login-logo-side">
+    <div class="login-logo-circle">
+      <img src="/logo.png" alt="Logo" />
+    </div>
+  </div>
+  <ng-container *ngIf="showFullMenu; else welcomeOnly">
+    <ul>
+      <li *ngIf="currentRoute !== '/customer-profile'"><a routerLink="/customer-profile">Customer Profile View</a></li>
+      <li class="dropdown" *ngIf="currentRoute !== '/dashboard'">
+        <span (click)="toggleDashboard()">Customer Dashboard</span>
+        <ul *ngIf="dashboardOpen">
+          <li><a routerLink="/inquiry-data">Inquiry data</a></li>
+          <li><a routerLink="/sale-order-data">Sale order data</a></li>
+          <li><a routerLink="/list-of-delivery">List of Delivery</a></li>
+        </ul>
+      </li>
+      <li class="dropdown" *ngIf="currentRoute !== '/financial-sheet'">
+        <span (click)="toggleFinancial()">Customer Financial Sheet</span>
+        <ul *ngIf="financialOpen">
+          <li><a routerLink="/invoice-details">Invoice details</a></li>
+          <li><a routerLink="/payments-aging">Payments and Aging</a></li>
+          <li><a routerLink="/credit-debit-memo">Credit/Debit Memo</a></li>
+          <li><a routerLink="/overall-sales">Overall sales data</a></li>
+        </ul>
+      </li>
+    </ul>
+  </ng-container>
+  <ng-template #welcomeOnly>
+    <div class="side-menu-welcome">
+      <h2>Welcome to the Customer Portal</h2>
+      <p>Your one-stop destination for all your account needs.</p>
+    </div>
+  </ng-template>
+</nav>

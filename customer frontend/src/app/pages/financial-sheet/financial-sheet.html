@@ -1,0 +1,58 @@
+<div class="financial-sheet-container">
+  <div class="financial-header">
+    <h2>Customer Financial Sheet</h2>
+    <p class="financial-subtitle">Manage and view your financial information, invoices, and payment data</p>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="financial-summary">
+    <div class="summary-card">
+      <div class="summary-icon">💰</div>
+      <div class="summary-content">
+        <h3>Total Invoices</h3>
+        <p class="summary-value">24</p>
+        <p class="summary-subtitle">Active invoices</p>
+      </div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-icon">⏰</div>
+      <div class="summary-content">
+        <h3>Pending Payments</h3>
+        <p class="summary-value">8</p>
+        <p class="summary-subtitle">Overdue items</p>
+      </div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-icon">📊</div>
+      <div class="summary-content">
+        <h3>Total Sales</h3>
+        <p class="summary-value">$45,230</p>
+        <p class="summary-subtitle">This month</p>
+      </div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-icon">💳</div>
+      <div class="summary-content">
+        <h3>Credit Balance</h3>
+        <p class="summary-value">$2,450</p>
+        <p class="summary-subtitle">Available credit</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Financial Tools Grid -->
+  <div class="financial-tools-section">
+    <h3 class="section-title">Financial Tools</h3>
+    <div class="financial-tile-grid">
+      <div class="financial-tile" *ngFor="let tile of tiles" (click)="onTileClick(tile)">
+        <div class="tile-header">
+          <div class="financial-tile-icon">{{ tile.icon }}</div>
+          <div class="tile-badge" *ngIf="tile.badge">{{ tile.badge }}</div>
+        </div>
+        <div class="financial-tile-title">{{ tile.title }}</div>
+        <div class="financial-tile-description">{{ tile.description }}</div>
+        <div class="tile-arrow">→</div>
+      </div>
+    </div>
+  </div>
+</div> 
